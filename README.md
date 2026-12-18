@@ -1,24 +1,25 @@
 <div align="center">
-  <img src="./hero.svg" width="100%" alt="Vishnu — computer science student at REVA University, Python and C">
+  <img src="./assets/profile.gif" width="100%" alt="Vishnu — animated code-lettered profile artwork and GitHub contribution timeline">
 </div>
 
-## About me
+## About
 
-I’m Vishnu, a B.Tech CSE student at REVA University, Bangalore. I build projects with Python and C.
+I’m Vishnu, a B.Tech CSE student at REVA University, Bangalore.
 
-## Project gallery
+## Work
 
-<table>
-<tr>
-<td width="50%"><a href="https://github.com/vishnu-23-creator/Libra-Library-Management-System"><img src="./libra.svg" alt="Libra library management project"></a></td>
-<td width="50%"><a href="https://github.com/vishnu-23-creator/AISMS"><img src="./aisms.svg" alt="AISMS school management project"></a></td>
-</tr>
-<tr>
-<td><a href="https://github.com/vishnu-23-creator/SMS"><img src="./sms.svg" alt="SMS records system"></a></td>
-<td><a href="https://github.com/vishnu-23-creator/sample"><img src="./sample.svg" alt="C practice code"></a></td>
-</tr>
-</table>
+`~/projects $ ls`
 
-<div align="center">
-  <a href="https://github.com/vishnu-23-creator?tab=repositories">Explore all repositories ↗</a>
-</div>
+| Repository | Description |
+| --- | --- |
+| [Libra](https://github.com/vishnu-23-creator/Libra-Library-Management-System) | Library management · Flask, SQLite |
+| [AISMS](https://github.com/vishnu-23-creator/AISMS) | School management · Python |
+| [SMS](https://github.com/vishnu-23-creator/SMS) | School records · Python |
+| [Sample](https://github.com/vishnu-23-creator/sample) | C practice |
+
+## Languages
+
+![Python](https://img.shields.io/badge/Python-242d60?style=flat-square&logo=python&logoColor=white)
+![C](https://img.shields.io/badge/C-242d60?style=flat-square&logo=c&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML-242d60?style=flat-square&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-242d60?style=flat-square&logo=css3&logoColor=white)
