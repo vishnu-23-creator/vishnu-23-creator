@@ -15,7 +15,7 @@ USER = "vishnu-23-creator"
 
 def fetch():
     end = dt.datetime.now(dt.timezone.utc)
-    start = (end - dt.timedelta(days=364)).replace(hour=0, minute=0, second=0, microsecond=0)
+    start = end.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
     query = """query($login:String!,$from:DateTime!,$to:DateTime!){
       user(login:$login){contributionsCollection(from:$from,to:$to){
         contributionCalendar{weeks{contributionDays{date contributionCount}}}
@@ -34,9 +34,14 @@ def fetch():
                   if start.date().isoformat() <= d["date"] <= end.date().isoformat())
 
 def render(days, phase=0):
-    days=sorted(days)[-365:]
+    today=dt.datetime.now(dt.timezone.utc).date()
+    first=dt.date(today.year,1,1)
+    end_exclusive=dt.date(today.year+1,1,1)
+    year_days=(end_exclusive-first).days
+    # Exclude last year's activity and any future dates.
+    days=sorted((date,n) for date,n in days
+                if first.isoformat() <= date <= today.isoformat())
     total=sum(n for _,n in days)
-    end=days[-1][0] if days else "awaiting sync"
     s=['''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="555" viewBox="0 0 1000 555">
 <defs>
 <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#231b9e"/><stop offset=".52" stop-color="#3324f5"/><stop offset="1" stop-color="#2115c7"/></linearGradient>
@@ -118,34 +123,25 @@ def render(days, phase=0):
     s.append('<path d="M20 381H980" stroke="#b0b9ff" stroke-opacity=".6"/>')
     text(20,413,f"{total:,}",28,"#f2f5ff","bold")
     text(20 + len(f"{total:,}") * 28 * .6 + 15,411,"CONTRIBUTIONS",15,"#d2dcff","bold")
-    text(819,411,"LAST 12 MONTHS",13,"#d2dcff","bold")
+    text(980,411,f"{today.year} / YEAR TO DATE",13,"#d2dcff","bold",'text-anchor="end"')
     maximum=max((n for _,n in days),default=1) or 1
-    for i,(_,n) in enumerate(days):
-        x=21+i*958/max(1,len(days)-1)
+    for date,n in days:
+        day_index=(dt.date.fromisoformat(date)-first).days
+        x=21+(day_index+.5)*958/year_days
         height=72*n/maximum
         for k in range(math.ceil(height/3)):
             y=508-k*3
             s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="1.65" height="1.65" fill="#d8e2ff"/>')
         if not n:
             s.append(f'<rect x="{x:.1f}" y="508" width="1.65" height="1.65" fill="#7887ef"/>')
-    # Center each label over its rolling monthly interval. The final
-    # interval ends at the right edge, so November never leaves a blank tail.
-    if days:
-        first=dt.date.fromisoformat(days[0][0])
-        end_exclusive=dt.date.fromisoformat(days[-1][0])+dt.timedelta(days=1)
-        span=(end_exclusive-first).days
-        def month_offset(date, offset):
-            absolute=date.year*12+date.month-1+offset
-            year,month=divmod(absolute,12)
-            month+=1
-            return dt.date(year,month,min(date.day,calendar.monthrange(year,month)[1]))
-        for month in range(12):
-            left=month_offset(first,month)
-            right=month_offset(first,month+1) if month<11 else end_exclusive
-            midpoint=((left-first).days+(right-first).days)/2
-            x=21+958*midpoint/max(1,span)
-            text(x,532,left.strftime("%b"),11,"#c4d0ff","bold",'text-anchor="middle"')
-    text(20,548,"",9)
+    # Calendar-month centers on a fixed January–December axis.
+    # Future months have labels but no contribution marks.
+    for month in range(1,13):
+        left=dt.date(today.year,month,1)
+        right=(dt.date(today.year,month+1,1) if month<12 else end_exclusive)
+        midpoint=((left-first).days+(right-first).days)/2
+        x=21+958*midpoint/year_days
+        text(x,532,calendar.month_abbr[month],11,"#c4d0ff","bold",'text-anchor="middle"')
     s.append('</svg>')
     (ROOT/"assets").mkdir(exist_ok=True)
     return "".join(s)
