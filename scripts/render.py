@@ -112,10 +112,10 @@ def render(days, phase=0):
                     text(x,y,char,9,
                          ["#62f5a9","#88ffc3","#3bda91"][(row+col)%3],"bold")
     s.append('</g><path d="M729 232V354" stroke="#7181ed" stroke-opacity=".5"/>')
-    text(751,259,"PROFILE",11,"#94a8ff","bold")
-    text(751,284,"CS student",17,"#eff3ff","bold")
-    text(751,307,"Python / C",13,"#c8d4ff")
-    text(751,328,"HTML / CSS",13,"#c8d4ff")
+    text(751,259,"PROFILE",12,"#ffffff","bold")
+    text(751,284,"CS student",17,"#ffffff","bold")
+    text(751,307,"Python / C",13,"#ffffff","bold")
+    text(751,328,"HTML / CSS",13,"#ffffff","bold")
     # A white terminal caret blinks beside each profile label.
     if int(phase / (2*math.pi) * 16) % 8 < 4:
         for x,y,h in [(839,317,13)]:
@@ -141,7 +141,7 @@ def render(days, phase=0):
         right=(dt.date(today.year,month+1,1) if month<12 else end_exclusive)
         midpoint=((left-first).days+(right-first).days)/2
         x=21+958*midpoint/year_days
-        text(x,532,calendar.month_abbr[month],11,"#c4d0ff","bold",'text-anchor="middle"')
+        text(x,532,calendar.month_abbr[month],13,"#ffffff","bold",'text-anchor="middle"')
     s.append('</svg>')
     (ROOT/"assets").mkdir(exist_ok=True)
     return "".join(s)
@@ -158,7 +158,7 @@ def export_gif(days):
         svg=render(days, 2*math.pi*frame/16)
         if frame==0:
             (folder/"profile.svg").write_text(svg)
-        png=resvg_py.svg_to_bytes(svg_string=svg)
+        png=resvg_py.svg_to_bytes(svg_string=svg, width=2000)
         image=Image.open(io.BytesIO(png)).convert("RGB")
         if palette is None:
             indexed=image.quantize(colors=256)
