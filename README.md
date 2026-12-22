@@ -6,7 +6,7 @@
 
 ## About
 
-I’m Vishnu, a B.Tech Computer Science and Engineering undergraduate at REVA University, Bengaluru. I’m interested in web and app development and enjoy building practical projects with Python and C.
+I am a CSE student, interested in app dev, ai and ml, web dev and tech in general
 
 [LinkedIn](https://www.linkedin.com/in/vishnu231207/)
 
@@ -14,11 +14,12 @@ I’m Vishnu, a B.Tech Computer Science and Engineering undergraduate at REVA Un
 
 | Repository | Description | Stack |
 | --- | --- | --- |
-| [Libra-Library-Management-System](https://github.com/vishnu-23-creator/Libra-Library-Management-System) | A web-based Library Management System built with Flask, SQLite, and custom Data Structures &amp; Algorithms. | HTML · Python · JavaScript · Flask |
-| [git-journey](https://github.com/vishnu-23-creator/git-journey) | We are learning Git and Github | — |
-| [AISMS](https://github.com/vishnu-23-creator/AISMS) | python project on school management system. | Python |
-| [sample](https://github.com/vishnu-23-creator/sample) | c trial code | C |
-| [SMS](https://github.com/vishnu-23-creator/SMS) | This is a SCHOOL MANAGEMENT SYSTEM which helps school management to keep a clean record of staffs, students and all the activities in their school. This system is very secure. | Python |
+| [python-transaction-automation](https://github.com/vishnuu2007/python-transaction-automation) | A beginner-friendly Python project that automates Excel transaction processing using OpenPyXL, applies price adjustments, and generates a bar chart. | Python |
+| [Libra-Library-Management-System](https://github.com/vishnuu2007/Libra-Library-Management-System) | A web-based Library Management System built with Flask, SQLite, and custom Data Structures &amp; Algorithms. | HTML · Python · JavaScript · Flask |
+| [git-journey](https://github.com/vishnuu2007/git-journey) | We are learning Git and Github | — |
+| [AISMS](https://github.com/vishnuu2007/AISMS) | python project on school management system. | Python |
+| [sample](https://github.com/vishnuu2007/sample) | c trial code | C |
+| [SMS](https://github.com/vishnuu2007/SMS) | This is a SCHOOL MANAGEMENT SYSTEM which helps school management to keep a clean record of staffs, students and all the activities in their school. This system is very secure. | Python |
 
 ## Languages & tools
 
