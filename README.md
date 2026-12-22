@@ -14,6 +14,7 @@ I am a CSE student, interested in app dev, ai and ml, web dev and tech in genera
 
 | Repository | Description | Stack |
 | --- | --- | --- |
+| [my-python-projects](https://github.com/vishnuu2007/my-python-projects) | A collection of my daily python-mini-projects, built to practice programming, strengthen problem solving skills and track my learning journey | Python |
 | [python-transaction-automation](https://github.com/vishnuu2007/python-transaction-automation) | A beginner-friendly Python project that automates Excel transaction processing using OpenPyXL, applies price adjustments, and generates a bar chart. | Python |
 | [Libra-Library-Management-System](https://github.com/vishnuu2007/Libra-Library-Management-System) | A web-based Library Management System built with Flask, SQLite, and custom Data Structures &amp; Algorithms. | HTML · Python · JavaScript · Flask |
 | [git-journey](https://github.com/vishnuu2007/git-journey) | We are learning Git and Github | — |
