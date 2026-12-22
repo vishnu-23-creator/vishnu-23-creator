@@ -8,7 +8,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-USER = "vishnu-23-creator"
+USER = os.environ.get("GITHUB_REPOSITORY_OWNER", "vishnuu2007")
 LOGOS = {"Python":"python","C":"c","C++":"cplusplus","C#":"csharp",
          "HTML":"html5","CSS":"css3","JavaScript":"javascript",
          "TypeScript":"typescript","React":"react","Java":"openjdk",
