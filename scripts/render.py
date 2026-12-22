@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 import math
 
 ROOT = Path(__file__).resolve().parents[1]
-USER = "vishnu-23-creator"
+USER = os.environ.get("GITHUB_REPOSITORY_OWNER", "vishnuu2007")
 
 def fetch():
     end = dt.datetime.now(dt.timezone.utc)
